@@ -1,97 +1,43 @@
 /* Kcalis — feuille de style unique du site.
-   Style de l'app : base claire (monde Nutrition), verre blanc, titres noirs très gras,
-   monde Optimisation sombre. Aucun style inline (la CSP l'interdit), polices système,
-   animations sur transform et opacity seulement, pilotées par le défilement et
-   désactivées si l'utilisateur demande de réduire les animations. */
+   Fond clair et chaud, titres en deux tons (une ligne noire, une ligne grise), panneaux
+   arrondis et vraies captures de l'app. Aucun style inline (la CSP l'interdit), police Inter
+   hébergée ici, animations sur transform et opacity seulement, pilotées par le défilement et
+   coupées si l'utilisateur demande de réduire les animations. */
+
+@font-face {
+  font-family: "Inter";
+  src: url("/assets/fonts/inter-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
-  --ink: #050506;          /* titres, boutons principaux, monde Optimisation */
-  --pale: #bfd8ed;         /* monde Nutrition */
-  --mist: #f3f7fc;         /* blanc bleuté */
-  --blue: #007aff;         /* accent : icônes et petits détails */
-  --link: #004a9f;         /* liens sur fond clair (contraste AA) */
+  --bg: #fffdfb;
+  --panel: #f6f1ec;        /* panneaux et cartes */
+  --white: #ffffff;
+  --ink: #0b0b10;          /* textes forts, bandeau sombre */
+  --title: #1d1d1f;        /* première ligne des titres */
+  --title-2: #7c7c82;      /* seconde ligne des titres (grands corps seulement) */
+  --text-2: #66666b;       /* texte secondaire (contraste AA sur fond et sur panneau) */
+  --accent: #1f6fe0;       /* boutons */
+  --link: #1a62c9;         /* liens et petits textes bleus (contraste AA) */
+  --nutrition: #3d6fa3;    /* le bleu du monde Nutrition */
+  --on-dark-2: #a1a1a6;
+  --hairline: rgba(11, 11, 16, 0.1);
 
-  --text: #050506;
-  --text-2: #3b4b5c;       /* texte secondaire sur fond clair */
-  --on-dark: #f2f2f7;
-  --on-dark-2: #a1a1aa;
-  --hairline: rgba(5, 5, 6, 0.1);
-  --hairline-dark: rgba(255, 255, 255, 0.12);
-
-  /* Verre : fond opaque de repli, remplacé par le verre translucide
-     dans @supports quand backdrop-filter est pris en charge. */
-  --glass-solid: #eef4fa;
-  --glass: rgba(255, 255, 255, 0.55);
-  --glass-border: rgba(255, 255, 255, 0.85);
-  --glass-shadow: 0 1px 2px rgba(15, 40, 70, 0.05), 0 14px 34px -16px rgba(15, 40, 70, 0.2);
-  --glass-dark-solid: #151518;
-  --glass-dark: rgba(255, 255, 255, 0.07);
-  --blur: saturate(180%) blur(20px);
-
-  --radius: 1.625rem;      /* 26 px */
-  --radius-sm: 1.125rem;
-  --max: 72rem;
+  --max: 70rem;
   --max-text: 44rem;
-  --gutter: clamp(1rem, 4vw, 2rem);
-  --header-h: 3.5rem;
-  --space: clamp(4rem, 9vw, 7rem);
+  --gutter: clamp(1.125rem, 4vw, 2rem);
+  --header-h: 4rem;
+  --space: clamp(5rem, 10vw, 8rem);
+  --radius-panel: clamp(1.75rem, 3vw, 2.25rem);
+  --radius-card: 1.75rem;
+  --radius-sm: 1.125rem;
 
-  /* Téléphone de l'accueil : sa hauteur, et l'agrandissement final qui fait
-     couvrir la vue par son écran (calculé selon les proportions de l'écran). */
-  --ph: 70vh;
-  --zoom-end: 1.9;
-
-  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
   color-scheme: light;
-}
-
-@supports (height: 1svh) {
-  :root {
-    --ph: 70svh;
-  }
-}
-
-@media (min-aspect-ratio: 1/2) {
-  :root {
-    --zoom-end: 2.6;
-  }
-}
-
-@media (min-aspect-ratio: 3/4) {
-  :root {
-    --zoom-end: 3.6;
-  }
-}
-
-@media (min-aspect-ratio: 1/1) {
-  :root {
-    --zoom-end: 4.7;
-  }
-}
-
-@media (min-aspect-ratio: 4/3) {
-  :root {
-    --zoom-end: 5.6;
-  }
-}
-
-@media (min-aspect-ratio: 8/5) {
-  :root {
-    --zoom-end: 6.3;
-  }
-}
-
-@media (min-aspect-ratio: 9/5) {
-  :root {
-    --zoom-end: 7.6;
-  }
-}
-
-@media (min-aspect-ratio: 11/5) {
-  :root {
-    --zoom-end: 9.2;
-  }
 }
 
 /* Base */
@@ -105,17 +51,17 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: calc(var(--header-h) + 1rem);
+  scroll-padding-top: calc(var(--header-h) + 1.5rem);
 }
 
 body {
   min-height: 100vh;
   margin: 0;
-  background: linear-gradient(180deg, var(--pale) 0, #dce9f5 30rem, var(--mist) 62rem) no-repeat, var(--mist);
-  color: var(--text);
+  background: var(--bg);
+  color: var(--ink);
   font-family: var(--font);
   font-size: 1.0625rem;
-  line-height: 1.6;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-wrap: break-word;
@@ -139,7 +85,7 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 3px solid var(--ink);
+  outline: 3px solid var(--accent);
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -148,10 +94,10 @@ h1,
 h2,
 h3 {
   margin: 0;
-  color: inherit;
-  font-weight: 800;
+  color: var(--title);
+  font-weight: 600;
   line-height: 1.1;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
@@ -199,7 +145,7 @@ address {
 
 .wrap {
   width: 100%;
-  max-width: var(--max);
+  max-width: calc(var(--max) + 2 * var(--gutter));
   margin: 0 auto;
   padding: 0 var(--gutter);
 }
@@ -208,37 +154,37 @@ address {
   max-width: calc(var(--max-text) + 2 * var(--gutter));
 }
 
-/* En-tête : verre blanc, logo noir */
+/* En-tête */
 
 .site-header {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: var(--mist);
-  border-bottom: 1px solid var(--hairline);
+  background: var(--bg);
+  border-bottom: 1px solid rgba(11, 11, 16, 0.06);
 }
 
 .site-header .wrap {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 1.5rem;
   min-height: var(--header-h);
 }
 
-/* Logo : le mot « Kcalis » en noir, dans la graisse système la plus forte,
-   en attendant le fichier du logo. */
 .brand {
-  color: var(--ink);
-  font-size: 1.5rem;
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: -0.05em;
-  text-decoration: none;
+  display: block;
+  flex: none;
+  padding: 0.5rem 0;
 }
 
-.brand:hover {
-  color: var(--ink);
+.brand img {
+  width: auto;
+  height: 1.375rem;
+}
+
+.site-nav {
+  display: none;
 }
 
 .site-nav ul {
@@ -255,46 +201,92 @@ address {
 
 .site-nav a {
   display: inline-block;
-  padding: 0.375rem 0.875rem;
+  padding: 0.5rem 0.875rem;
   border-radius: 999px;
   color: var(--ink);
-  font-size: 0.9375rem;
-  font-weight: 600;
+  font-size: 0.875rem;
+  font-weight: 500;
   text-decoration: none;
 }
 
 .site-nav a:hover {
-  text-decoration: underline;
+  color: var(--link);
 }
 
-.site-nav a[aria-current="page"] {
-  background: rgba(5, 5, 6, 0.07);
+.header-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: 0 1rem;
+  border-radius: 999px;
+  background: #eaf1fc;
+  color: #175abb;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
 }
 
-/* Pastilles et boutons */
+.header-link:hover {
+  background: #dde9fb;
+}
 
-.pill {
+/* Boutons et pastilles */
+
+.store {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.5rem;
+  margin: 0;
+  padding: 0.5rem 1.5rem 0.5rem 1.125rem;
+  border-radius: 0.875rem;
+  background: var(--accent);
+  color: #fff;
+  text-align: left;
+  text-decoration: none;
+}
+
+.store .icon {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.store-small {
+  display: block;
+  font-size: 0.75rem;
+  line-height: 1.2;
+}
+
+.store-big {
+  display: block;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.chip {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  margin: 0;
-  padding: 0.375rem 0.9375rem 0.375rem 0.75rem;
-  border: 1px solid var(--glass-border);
+  min-height: 2.5rem;
+  padding: 0 1.125rem;
   border-radius: 999px;
-  background: var(--glass-solid);
-  box-shadow: var(--glass-shadow);
+  background: #f2eeea;
   color: var(--ink);
   font-size: 0.9375rem;
-  font-weight: 600;
+  font-weight: 500;
+  text-decoration: none;
 }
 
-.pill::before {
-  content: "";
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: var(--blue);
-  box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.18);
+.chip:hover {
+  background: #ebe5df;
+}
+
+.chip .icon {
+  width: 0.9375rem;
+  height: 0.9375rem;
+  stroke-width: 2.2;
 }
 
 .actions {
@@ -310,54 +302,30 @@ address {
   align-items: center;
   justify-content: center;
   min-height: 3.25rem;
-  padding: 0.8125rem 1.625rem;
-  border-radius: 999px;
-  background: var(--ink);
-  box-shadow: 0 12px 24px -14px rgba(5, 5, 6, 0.7);
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.875rem;
+  background: var(--accent);
   color: #fff;
   font-size: 1.0625rem;
   font-weight: 600;
   line-height: 1.2;
-  letter-spacing: -0.01em;
   text-decoration: none;
 }
 
 .button:hover {
-  color: #fff;
-  transform: translateY(-1px);
+  background: #195fc4;
 }
 
-.actions .button {
-  min-width: 13.5rem;
-}
-
-.button--glass {
-  border: 1px solid var(--glass-border);
-  background: var(--glass-solid);
-  box-shadow: var(--glass-shadow);
+.button--soft {
+  background: #f2eeea;
   color: var(--ink);
 }
 
-.button--glass:hover {
-  color: var(--ink);
-}
-
-/* Icônes : SVG dessinés à la main, colorés par les classes .tile et .icon */
-
-.tile {
-  display: inline-grid;
-  place-items: center;
-  width: 3rem;
-  height: 3rem;
-  border-radius: 0.875rem;
-  background: var(--blue);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 8px 18px -10px rgba(0, 122, 255, 0.8);
-  color: #fff;
+.button--soft:hover {
+  background: #ebe5df;
 }
 
 .icon {
-  width: 1.625rem;
-  height: 1.625rem;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.8;
@@ -365,297 +333,505 @@ address {
   stroke-linejoin: round;
 }
 
-/* Accueil : héros */
+/* Titres en deux tons */
 
-.hero {
-  padding-top: clamp(2.25rem, 6vw, 4.5rem);
+.t2 {
+  display: block;
+  color: var(--title-2);
 }
 
-.hero-head {
-  text-align: center;
+.h2 {
+  font-size: clamp(2rem, 1.35rem + 2.8vw, 3rem);
+  line-height: 1.07;
 }
 
-.hero h1 {
-  max-width: 14em;
-  margin: 1.25rem auto 1rem;
-  color: var(--ink);
-  font-size: clamp(2.75rem, 1.4rem + 4.6vw, 4.75rem);
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: -0.05em;
+.h3 {
+  font-size: clamp(1.375rem, 1.2rem + 0.7vw, 1.625rem);
+  line-height: 1.16;
+  letter-spacing: -0.02em;
 }
 
 .lead {
-  max-width: 38rem;
-  margin: 0 auto;
-  color: var(--text-2);
-  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.3125rem);
-  line-height: 1.5;
-}
-
-/* Accueil : scène du téléphone (le téléphone reste au centre de la scène).
-   Sans animation pilotée par le défilement, ou avec « Réduire les animations » :
-   téléphone fixe, de face. */
-
-.scene {
-  padding: clamp(2rem, 5vw, 3.5rem) 0 var(--space);
-}
-
-.scene-stage {
-  display: grid;
-  place-items: center;
-  perspective: 1400px;
-}
-
-.phone-tilt {
-  transform-style: preserve-3d;
-}
-
-.phone {
-  --pw: calc(var(--ph) * 0.4615);
-  position: relative;
-  width: var(--pw);
-  height: var(--ph);
-  padding: calc(var(--pw) * 0.035);
-  border-radius: calc(var(--pw) * 0.16);
-  background: linear-gradient(145deg, #55555d 0%, #222226 22%, #0c0c0e 52%, #1f1f23 80%, #4f4f57 100%);
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.2),
-    inset 0 0 0 calc(var(--pw) * 0.012) #111114,
-    0 50px 80px -40px rgba(15, 40, 70, 0.5),
-    0 18px 40px -24px rgba(15, 40, 70, 0.4);
-  transform-style: preserve-3d;
-}
-
-/* Tranche : un second panneau en retrait donne l'épaisseur quand le téléphone pivote. */
-.phone::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(145deg, #3c3c43, #111114 55%, #2c2c31);
-  transform: translateZ(calc(var(--pw) * -0.05));
-}
-
-.phone-screen {
-  position: relative;
-  display: grid;
-  place-items: center;
-  height: 100%;
-  overflow: hidden;
-  border-radius: calc(var(--pw) * 0.125);
-  background: #fff;
-  transform: translateZ(1px);
-}
-
-/* Écran sans capture : le logo sur fond blanc. */
-.screen-logo {
-  color: var(--ink);
-  font-size: calc(var(--pw) * 0.17);
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: -0.05em;
-}
-
-.phone-island {
-  position: absolute;
-  top: calc(var(--pw) * 0.065);
-  left: 50%;
-  width: calc(var(--pw) * 0.3);
-  height: calc(var(--pw) * 0.088);
-  margin-left: calc(var(--pw) * -0.15);
-  border-radius: 999px;
-  background: radial-gradient(circle closest-side at 82% 50%, #26324a 0 34%, rgba(0, 0, 0, 0) 42%), #000;
-  transform: translateZ(2px);
-}
-
-/* Les deux mondes */
-
-.world {
-  padding: var(--space) 0;
-}
-
-.world-grid {
-  display: grid;
-  gap: clamp(2rem, 5vw, 3.5rem);
-}
-
-.kicker {
-  margin: 0 0 0.75rem;
-  color: var(--link);
-  font-size: 1rem;
-  font-weight: 700;
-}
-
-.world h2 {
-  margin: 0 0 1rem;
-  color: var(--ink);
-  font-size: clamp(2.5rem, 1.2rem + 4vw, 4rem);
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: -0.05em;
-}
-
-.world-lead {
-  max-width: 32rem;
   margin: 0;
   color: var(--text-2);
-  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.3125rem);
+  font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.1875rem);
   line-height: 1.5;
 }
 
-.world-head--center {
-  max-width: 44rem;
-  margin: 0 auto;
+/* Accueil : haut de page */
+
+.hero {
+  padding-top: clamp(3rem, 8vw, 6rem);
   text-align: center;
 }
 
-.world-head--center .world-lead {
-  margin: 0 auto;
+.hero-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
 }
 
-/* Monde Optimisation : le monde sombre de l'app */
-
-.optim {
-  margin: 0 clamp(0.5rem, 2vw, 1.5rem);
-  border-radius: clamp(1.75rem, 3vw, 2.5rem);
-  background: radial-gradient(40rem 28rem at 85% 30%, rgba(0, 122, 255, 0.18), rgba(0, 122, 255, 0) 70%), var(--ink);
-  color: var(--on-dark);
+.hero h1 {
+  font-size: clamp(2rem, 10.2vw, 4.25rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
 }
 
-.optim h2 {
-  color: var(--on-dark);
+.hero h1 span {
+  display: block;
 }
 
-.optim .world-lead {
-  color: var(--on-dark-2);
+.hero h1 em {
+  color: var(--nutrition);
+  font-style: normal;
 }
 
-.optim :focus-visible {
-  outline-color: var(--on-dark);
+.hero h1 b {
+  color: #050506;
+  font-weight: inherit;
 }
 
-/* Cartes */
+.hero .lead {
+  max-width: 39rem;
+}
 
-.cards {
+.fine {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 0.875rem;
+  text-wrap: balance;
+}
+
+/* Téléphone : une vraie capture dans un cadre dessiné. Largeur : --w
+   (5.75rem = les marges de la page et du panneau, pour les petits écrans). */
+
+.phone {
+  --w: min(18.5rem, 100vw - 5.75rem);
+  position: relative;
+  flex: none;
+  width: var(--w);
+  margin: 0;
+  padding: calc(var(--w) * 0.034);
+  border-radius: calc(var(--w) * 0.168);
+  background: #111113;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.16),
+    0 calc(var(--w) * 0.1) calc(var(--w) * 0.2) rgba(17, 17, 19, 0.2);
+}
+
+.phone img {
+  width: 100%;
+  border-radius: calc(var(--w) * 0.136);
+}
+
+/* L'encoche dynamique, à sa vraie place : iOS l'efface des captures. */
+.phone::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--w) * 0.034 + var(--w) * 0.932 * 0.028);
+  left: 50%;
+  width: calc(var(--w) * 0.932 * 0.32);
+  height: calc(var(--w) * 0.932 * 0.094);
+  margin-left: calc(var(--w) * 0.932 * -0.16);
+  border-radius: 999px;
+  background: #000;
+}
+
+.hero-phones {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: clamp(0.875rem, 3.5vw, 2.5rem);
+  padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(1rem, 3vw, 2.5rem);
+}
+
+.hero-phones .phone {
+  --w: min(18.5rem, 42vw);
+}
+
+.hero-phones .phone + .phone {
+  margin-top: clamp(1.75rem, 5vw, 3.5rem);
+}
+
+/* Sections de l'accueil */
+
+.section {
+  padding-top: var(--space);
+}
+
+.section--close {
+  padding-top: clamp(1.25rem, 3vw, 2rem);
+}
+
+.section-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  text-align: center;
+}
+
+.section-head .lead {
+  max-width: 38rem;
+}
+
+.grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1rem;
+  gap: 1.25rem;
+  margin: clamp(2rem, 4vw, 3rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grid > li + li {
+  margin-top: 0;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  height: 100%;
+  padding: clamp(1.5rem, 3vw, 2rem);
+  border-radius: var(--radius-card);
+  background: var(--panel);
+  overflow: hidden;
+}
+
+.card p {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.card > .icon {
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-bottom: 0.25rem;
+}
+
+/* Panneaux : texte et visuel côte à côte */
+
+.panel {
+  display: grid;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  align-items: center;
+  padding: clamp(1.75rem, 5vw, 3.5rem);
+  border-radius: var(--radius-panel);
+  background: var(--panel);
+  overflow: hidden;
+}
+
+.panel-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.panel-visual {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+/* Cartes découpées dans une vraie capture (mêmes arrondis que dans l'app) */
+
+.shots {
+  display: grid;
+  gap: 0.875rem;
+  width: 100%;
+  max-width: 25rem;
+}
+
+.shot {
+  width: 100%;
+  box-shadow: 0 1.25rem 2.5rem -1rem rgba(17, 17, 19, 0.35);
+}
+
+.shot--carte {
+  border-radius: 7% / 7.4%;
+}
+
+.shot--duree {
+  border-radius: 5.9% / 10.5%;
+}
+
+.shot--semaine {
+  margin-top: auto;
+  border-radius: 7% / 12.1%;
+  box-shadow: none;
+}
+
+/* Les six paliers */
+
+.tiers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.cards li + li {
-  margin-top: 0;
-}
-
-.card {
-  height: 100%;
-  padding: clamp(1.5rem, 3vw, 2rem);
-  border-radius: var(--radius);
-}
-
-.card h3 {
-  margin: 1.125rem 0 0.375rem;
-  font-size: 1.25rem;
-  font-weight: 800;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
-}
-
-.card p {
+.tiers li {
   margin: 0;
+  padding: 0.375rem 0.8125rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
 }
 
-.card p + p {
-  margin-top: 0.875rem;
+.tiers li:nth-child(1) { background: #ffffff; color: #1d1d1f; }
+.tiers li:nth-child(2) { background: #e5e5ea; color: #1d1d1f; }
+.tiers li:nth-child(3) { background: #d1d1d6; color: #1d1d1f; }
+.tiers li:nth-child(4) { background: #6a6a6f; color: #ffffff; }
+.tiers li:nth-child(5) { background: #3a3a3c; color: #ffffff; }
+.tiers li:nth-child(6) { background: #0b0b10; color: #ffffff; }
+
+/* Petits dessins des cartes (décor, pas une interface) */
+
+.deco {
+  width: 100%;
+  margin-top: auto;
+  padding-top: 0.75rem;
 }
 
-.card--light {
-  border: 1px solid var(--glass-border);
-  background: var(--glass-solid);
-  box-shadow: var(--glass-shadow);
-  color: var(--ink);
+/* Bandeau sombre : le plan */
+
+.band {
+  display: grid;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  padding: clamp(2rem, 5vw, 4rem) clamp(1.75rem, 5vw, 4rem) 0;
+  border-radius: var(--radius-panel);
+  background: var(--ink);
+  overflow: hidden;
 }
 
-.card--light p {
-  color: var(--text-2);
+.band h2 {
+  color: #fff;
 }
 
-.card--dark {
-  border: 1px solid var(--hairline-dark);
-  background: var(--glass-dark-solid);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  color: var(--on-dark);
+.band .t2 {
+  color: #8e8e93;
 }
 
-.card--dark p {
+.band .lead {
   color: var(--on-dark-2);
 }
 
-.card--feature h2 {
-  margin: 1.25rem 0 0.75rem;
-  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
-  font-weight: 900;
-  line-height: 1.05;
-  letter-spacing: -0.04em;
+.band .panel-text {
+  padding-bottom: 0;
 }
 
-.cards--pro {
-  max-width: 52rem;
-  margin: clamp(2rem, 5vw, 3rem) auto 0;
+.band .panel-visual {
+  /* Le téléphone sort du bandeau par le bas : on garde le haut du plan. */
+  height: calc(min(18.5rem, 100vw - 5.75rem) * 1.62);
+  overflow: hidden;
 }
 
-.note {
-  max-width: 52rem;
-  margin: 1.5rem auto 0;
+/* Gratuit et Pro */
+
+.plans {
+  max-width: 55rem;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.plan {
+  gap: 1rem;
+  border: 1px solid var(--hairline);
+  background: var(--white);
+}
+
+.plan--pro {
+  border: 2px solid var(--accent);
+}
+
+.plan h3 {
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+}
+
+.plan .price {
+  color: var(--title);
+  font-size: clamp(2.25rem, 1.8rem + 1.6vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.plan .price-note {
+  margin-top: -0.5rem;
+  font-size: 0.9375rem;
+}
+
+.plan ul {
+  margin: 0;
+  padding: 0;
+  color: #3a3a3f;
+  list-style: none;
+}
+
+.plan li {
+  padding-left: 1.625rem;
+  background: url("/assets/coche.svg") 0 0.3125rem / 1rem 1rem no-repeat;
+}
+
+.plan li + li {
+  margin-top: 0.5rem;
+}
+
+/* Questions */
+
+.questions {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.questions details {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.questions summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 0;
+  color: var(--ink);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.35;
+  cursor: pointer;
+  list-style: none;
+}
+
+.questions summary::-webkit-details-marker {
+  display: none;
+}
+
+.questions summary::after {
+  content: "";
+  flex: none;
+  width: 0.5625rem;
+  height: 0.5625rem;
+  margin: -0.25rem 0.25rem 0 0;
+  border-right: 2px solid var(--text-2);
+  border-bottom: 2px solid var(--text-2);
+  transform: rotate(45deg);
+}
+
+.questions details[open] summary::after {
+  margin-top: 0.25rem;
+  transform: rotate(-135deg);
+}
+
+.questions details p {
+  margin: 0;
+  padding: 0 2rem 1.375rem 0;
+  color: var(--text-2);
+  font-size: 1rem;
+}
+
+/* Pied de page */
+
+.site-footer {
+  margin-top: var(--space);
+  padding: 3rem 0;
+  border-top: 1px solid rgba(11, 11, 16, 0.08);
   color: var(--text-2);
   font-size: 0.9375rem;
-  text-align: center;
 }
 
-.world--end {
-  padding-top: 0;
-}
-
-.duo {
+.footer-grid {
   display: grid;
-  gap: 1rem;
+  gap: 2.5rem;
+}
+
+.footer-brand {
+  max-width: 24rem;
+}
+
+.footer-brand img {
+  width: auto;
+  height: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.site-footer p {
+  margin: 0 0 0.625rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem 4rem;
+}
+
+.footer-title {
+  margin: 0 0 0.5rem;
+  color: var(--text-2);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.site-footer ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer li + li {
+  margin-top: 0;
+}
+
+.footer-links a {
+  display: inline-block;
+  padding: 0.3125rem 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: var(--link);
+  text-decoration: underline;
 }
 
 /* Pages de texte : légales et Aide */
 
 .page {
-  padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(3rem, 7vw, 5rem);
+  padding: clamp(2.5rem, 7vw, 5rem) 0 0;
 }
 
 .page h1 {
   margin: 0 0 1rem;
-  color: var(--ink);
-  font-size: clamp(2.25rem, 1.4rem + 3.8vw, 3.75rem);
-  font-weight: 900;
-  line-height: 1.02;
-  letter-spacing: -0.045em;
+  font-size: clamp(2.125rem, 1.4rem + 3vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
 }
 
 .page h2 {
   margin: 3rem 0 1rem;
-  font-size: clamp(1.375rem, 1.1rem + 1.2vw, 1.75rem);
-  font-weight: 800;
+  font-size: clamp(1.375rem, 1.15rem + 1vw, 1.6875rem);
   line-height: 1.2;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.025em;
 }
 
 .page h3 {
   margin: 2rem 0 0.75rem;
   font-size: 1.1875rem;
-  font-weight: 800;
+  letter-spacing: -0.015em;
 }
 
 .page p,
 .page li {
-  line-height: 1.7;
+  line-height: 1.65;
 }
 
 .page .lead {
@@ -665,29 +841,26 @@ address {
 .updated {
   display: inline-block;
   padding: 0.25rem 0.75rem;
-  border: 1px solid var(--glass-border);
   border-radius: 999px;
-  background: var(--glass-solid);
+  background: var(--panel);
   color: var(--text-2);
   font-size: 0.875rem;
 }
 
-/* Sommaire : liste groupée façon iOS, sur verre blanc */
+/* Sommaire */
 
 .toc {
   margin: 2rem 0 2.5rem;
-  padding: 1.125rem 1.25rem 0.375rem;
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius);
-  background: var(--glass-solid);
-  box-shadow: var(--glass-shadow);
+  padding: 1.25rem 1.5rem 0.5rem;
+  border-radius: var(--radius-card);
+  background: var(--panel);
 }
 
 .page .toc h2 {
   margin: 0 0 0.25rem;
   color: var(--text-2);
   font-size: 0.8125rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.4;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -721,7 +894,7 @@ address {
 }
 
 .toc a:hover {
-  text-decoration: underline;
+  color: var(--link);
 }
 
 .toc ol a::before {
@@ -743,21 +916,18 @@ address {
   transform: rotate(45deg);
 }
 
-/* Blocs sur verre blanc */
+/* Blocs */
 
 .callout,
 dl.facts,
 .page address {
   margin: 1.25rem 0 1.5rem;
-  border: 1px solid var(--glass-border);
   border-radius: var(--radius-sm);
-  background: var(--glass-solid);
-  box-shadow: var(--glass-shadow);
+  background: var(--panel);
 }
 
 .callout {
   padding: 1.25rem 1.5rem;
-  box-shadow: inset 3px 0 0 var(--blue), var(--glass-shadow);
 }
 
 .callout p:last-child,
@@ -793,9 +963,9 @@ dl.facts dd:last-child {
 .todo {
   padding: 0 0.3em;
   border-radius: 4px;
-  background: #fff1b8;
-  box-shadow: inset 0 0 0 1px #e9c85c;
-  color: #5a3e00;
+  background: #e4ecf8;
+  box-shadow: inset 0 0 0 1px #a9c3ea;
+  color: #17427f;
   font-weight: 600;
 }
 
@@ -804,10 +974,9 @@ dl.facts dd:last-child {
 .table-wrap {
   margin: 1.25rem 0 1.75rem;
   overflow-x: auto;
-  border: 1px solid var(--glass-border);
+  border: 1px solid var(--hairline);
   border-radius: var(--radius-sm);
-  background: var(--glass-solid);
-  box-shadow: var(--glass-shadow);
+  background: var(--white);
 }
 
 table {
@@ -837,108 +1006,93 @@ thead th {
   font-size: 0.875rem;
 }
 
-/* Questions fréquentes */
+/* Questions fréquentes de l'Aide */
 
 .faq {
   display: grid;
-  gap: 1rem;
+  gap: 1.25rem;
 }
 
 .faq section {
-  padding: 1.5rem 1.5rem 0.5rem;
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius);
-  background: var(--glass-solid);
-  box-shadow: var(--glass-shadow);
+  padding: 1.75rem 1.75rem 0.75rem;
+  border-radius: var(--radius-card);
+  background: var(--panel);
 }
 
 .page .faq h2 {
   margin: 0 0 0.75rem;
-  font-size: 1.25rem;
-}
-
-/* Pied de page */
-
-.site-footer {
-  padding: 2.5rem 0 3rem;
-  border-top: 1px solid var(--hairline);
-  color: var(--text-2);
-  font-size: 0.9375rem;
-}
-
-.site-footer ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.5rem;
-  margin: 0 0 1.25rem;
-  padding: 0;
-  list-style: none;
-}
-
-.site-footer li + li {
-  margin-top: 0;
-}
-
-.site-footer a {
-  display: inline-block;
-  padding: 0.25rem 0;
-}
-
-.site-footer p {
-  margin: 0 0 0.375rem;
+  font-size: 1.3125rem;
 }
 
 /* 404 */
 
 .notfound {
-  padding: clamp(4rem, 12vw, 8rem) 0;
+  padding: clamp(5rem, 14vw, 9rem) 0 0;
   text-align: center;
 }
 
 .notfound h1 {
   margin: 0 0 1rem;
-  color: var(--ink);
   font-size: clamp(2.5rem, 1.5rem + 4vw, 4rem);
-  font-weight: 900;
-  line-height: 1.04;
-  letter-spacing: -0.045em;
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
 }
 
 /* Écrans plus larges */
 
 @media (min-width: 40rem) {
-  .cards {
+  .grid--2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (min-width: 48rem) {
-  .duo {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .site-nav {
+    display: block;
+  }
+
+  .panel,
+  .band {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .panel--cards {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
+  }
+
+  .panel--reverse {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .panel--reverse > .panel-visual {
+    order: -1;
+  }
+
+  .band {
+    align-items: center;
+  }
+
+  .band .panel-text {
+    padding-bottom: clamp(2rem, 5vw, 4rem);
+  }
+
+  .questions {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr) auto;
   }
 }
 
 @media (min-width: 64rem) {
-  .world-grid {
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-    align-items: start;
-  }
-
-  .world-grid > .world-head {
-    position: sticky;
-    top: calc(var(--header-h) + 2.5rem);
-    padding-top: 1rem;
-  }
-
-  .world-grid--reverse {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-    align-items: center;
-  }
-
-  .world-grid--reverse > .world-head {
-    position: static;
-    order: 2;
-    padding-top: 0;
+  .panel--cards {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
   }
 }
 
@@ -950,7 +1104,6 @@ thead th {
     border: 0;
     border-radius: 0;
     background: none;
-    box-shadow: none;
   }
 
   .table-wrap table {
@@ -982,10 +1135,8 @@ thead th {
   .table-wrap tr {
     margin: 0 0 0.875rem;
     padding: 1.125rem 1.25rem;
-    border: 1px solid var(--glass-border);
     border-radius: var(--radius-sm);
-    background: var(--glass-solid);
-    box-shadow: var(--glass-shadow);
+    background: var(--panel);
   }
 
   .table-wrap th,
@@ -1014,137 +1165,45 @@ thead th {
   }
 }
 
-/* Verre dépoli quand le navigateur sait le faire (sinon : fonds opaques ci-dessus) */
+/* En-tête dépoli quand le navigateur sait le faire */
 
 @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
   .site-header {
-    background: rgba(255, 255, 255, 0.72);
-    -webkit-backdrop-filter: var(--blur);
-    backdrop-filter: var(--blur);
-  }
-
-  .pill,
-  .button--glass,
-  .card--light,
-  .updated,
-  .toc,
-  .callout,
-  dl.facts,
-  .page address,
-  .table-wrap,
-  .faq section {
-    background: var(--glass);
-    -webkit-backdrop-filter: var(--blur);
-    backdrop-filter: var(--blur);
-  }
-
-  .card--dark {
-    background: var(--glass-dark);
-    -webkit-backdrop-filter: var(--blur);
-    backdrop-filter: var(--blur);
-  }
-
-  @media screen and (max-width: 599.98px) {
-    .table-wrap {
-      background: none;
-      -webkit-backdrop-filter: none;
-      backdrop-filter: none;
-    }
-
-    .table-wrap tr {
-      background: var(--glass);
-      -webkit-backdrop-filter: var(--blur);
-      backdrop-filter: var(--blur);
-    }
+    background: rgba(255, 253, 251, 0.86);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
   }
 }
 
-/* Mouvement : seulement si l'utilisateur ne demande pas de le réduire,
-   et seulement sur transform et opacity. */
+/* Mouvement : seulement si l'utilisateur ne demande pas de le réduire. */
 
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
   }
-
-  .button {
-    transition: transform 0.2s ease;
-  }
 }
 
-/* Animations pilotées par le défilement (animation-timeline).
-   Sans cette fonction, ou avec « Réduire les animations », rien ne bouge
-   et tout reste en place, lisible. */
+/* Apparition douce au défilement (animation-timeline). Sans cette fonction, ou avec
+   « Réduire les animations », rien ne bouge et tout reste lisible. */
 
-@keyframes scene-pivot {
+@keyframes montee {
   from {
-    transform: translateY(-12vh) rotateX(14deg) rotateY(-30deg) rotateZ(-6deg) scale(0.9);
+    opacity: 0;
+    transform: translateY(2rem);
   }
 
   to {
-    transform: translateY(0) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1);
-  }
-}
-
-@keyframes scene-zoom {
-  from {
-    transform: scale(1);
-  }
-
-  to {
-    transform: scale(var(--zoom-end));
-  }
-}
-
-@keyframes world-slide {
-  from {
-    transform: translateX(100%);
-  }
-
-  to {
-    transform: translateX(0);
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    /* Le téléphone pivote vers toi pendant que la scène arrive, puis la scène
-       reste en place et le téléphone grandit jusqu'à ce que son écran couvre la vue. */
-    .scene {
-      height: 180svh;
-      padding: 0;
-      view-timeline-name: --scene;
-    }
-
-    .scene-stage {
-      position: sticky;
-      top: 0;
-      height: 100svh;
-      overflow: hidden;
-    }
-
-    .phone-tilt {
-      animation: scene-pivot linear both;
-      animation-timeline: --scene;
-      animation-range: entry 20% contain 0%;
-    }
-
-    .phone {
-      animation: scene-zoom linear both;
-      animation-timeline: --scene;
-      animation-range: contain 8% contain 92%;
-    }
-
-    /* Le monde Optimisation glisse depuis la droite, comme le geste de l'app. */
-    .optim-track {
-      overflow-x: clip;
-      view-timeline-name: --optim;
-    }
-
-    .optim {
-      animation: world-slide linear both;
-      animation-timeline: --optim;
-      animation-range: cover 0% cover 32%;
+    .monte {
+      animation: montee linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 18%;
     }
   }
 }
@@ -1156,10 +1215,6 @@ thead th {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
-  }
-
-  .button:hover {
-    transform: none;
   }
 }
 
@@ -1173,16 +1228,13 @@ thead th {
   *,
   *::before,
   *::after {
+    animation: none !important;
     color: #000 !important;
     background: none !important;
     box-shadow: none !important;
     text-shadow: none !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
-  }
-
-  html {
-    scroll-padding-top: 0;
   }
 
   body {
@@ -1196,39 +1248,39 @@ thead th {
   }
 
   .site-nav,
+  .header-link,
   .skip-link,
-  .scene,
+  .hero-phones,
+  .panel-visual,
+  .shot,
+  .deco,
   .actions,
-  .tile {
+  .chip,
+  .questions summary::after {
     display: none !important;
   }
 
-  .hero,
-  .world,
+  .section,
   .page,
   .notfound {
-    padding: 1.5rem 0;
-  }
-
-  .optim {
-    margin: 0;
-    border: 1px solid #000;
+    padding: 1.5rem 0 0;
   }
 
   .hero h1,
-  .world h2,
+  .h2,
   .page h1 {
     font-size: 22pt;
   }
 
   .card,
+  .panel,
+  .band,
   .toc,
   .callout,
   dl.facts,
   .page address,
   .table-wrap,
   .faq section,
-  .pill,
   .updated {
     border: 1px solid #000;
   }
@@ -1255,17 +1307,16 @@ thead th {
     text-decoration: underline;
   }
 
-  a[href^="http"]::after {
+  .page a[href^="http"]::after {
     content: " (" attr(href) ")";
     font-size: 0.9em;
   }
 
-  a[href^="/"]::after {
+  .page a[href^="/"]::after {
     content: " (https://kcalis.app" attr(href) ")";
     font-size: 0.9em;
   }
 
-  .brand::after,
   .toc a::after {
     content: none !important;
     display: none;
