@@ -30,6 +30,7 @@ Site 100 % statique : HTML et CSS, sans framework, sans étape de construction, 
 ## Modifier le site
 
 - L'en-tête, le pied de page et le `<head>` sont recopiés dans chaque page : une modification doit être faite dans toutes les pages.
+- Sur téléphone (moins de 48rem), l'en-tête a deux lignes : le logo et « Aide », puis le menu. Au défilement, seul le menu reste collé en haut (`--nav-h`). Tout est en CSS, sans bouton ni script.
 - Ne jamais ajouter d'attribut `style`, de balise `<style>`, de script ni de ressource venant d'un autre domaine : la politique de sécurité (CSP) de chaque page les bloquerait.
 - Les valeurs à fournir sont marquées `[à compléter]` (classe CSS `todo`). Pour les retrouver : `grep -n "à compléter" *.html`.
 - Après une modification d'une page légale, mettre à jour la date « Dernière mise à jour » et `lastmod` dans `sitemap.xml`.
